@@ -6,9 +6,9 @@
 
 ## API escolhida para a prova
 
-`GET https://quickpizza.grafana.com/api/names`
+`GET https://jsonplaceholder.typicode.com/posts`
 
-API pública da [QuickPizza](https://quickpizza.grafana.com), aplicação de demonstração da Grafana para testes com k6. Retorna a lista de nomes de pizzas em JSON, com status 200.
+API pública e gratuita da [JSONPlaceholder](https://jsonplaceholder.typicode.com), sem chave de acesso. Retorna uma lista de 100 posts em JSON, com status 200. O teste fica em `src/tests/Tests.spec.js`.
 
 ## Getting Started
 
