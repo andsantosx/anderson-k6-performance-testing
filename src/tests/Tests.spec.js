@@ -4,13 +4,13 @@ import http from 'k6/http';
 import { check } from 'k6';
 import { Trend, Rate } from 'k6/metrics';
 
-export const getContactsDuration = new Trend('get_contacts', true);
+export const getPostsDuration = new Trend('get_posts', true);
 export const RateContentOK = new Rate('content_OK');
 
 export const options = {
   thresholds: {
     http_req_failed: ['rate<0.30'],
-    get_contacts: ['p(99)<500'],
+    get_posts: ['p(99)<500'],
     content_OK: ['rate>0.95']
   },
   stages: [
@@ -27,7 +27,7 @@ export function handleSummary(data) {
 }
 
 export default function () {
-  const baseUrl = 'https://test.k6.io/';
+  const baseUrl = 'https://jsonplaceholder.typicode.com/posts';
 
   const params = {
     headers: {
@@ -39,11 +39,12 @@ export default function () {
 
   const res = http.get(`${baseUrl}`, params);
 
-  getContactsDuration.add(res.timings.duration);
+  getPostsDuration.add(res.timings.duration);
 
   RateContentOK.add(res.status === OK);
 
   check(res, {
-    'GET Contacts - Status 200': () => res.status === OK
+    'GET Posts - Status 200': () => res.status === OK,
+    'GET Posts - Lista com 100 posts': () => res.json().length === 100
   });
 }
