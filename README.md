@@ -1,12 +1,14 @@
 # Grafana K6 Performance Testing
 
-## GitHub Actions + SonarCloud
+## GitHub Actions
 
-[![K6 Performance Testing](https://github.com/ugioni/k6-performance-testing/actions/workflows/node.js.yml/badge.svg)](https://github.com/ugioni/k6-performance-testing/actions/workflows/node.js.yml)
+[![K6 Performance Testing](https://github.com/andsantosx/anderson-k6-performance-testing/actions/workflows/node.js.yml/badge.svg)](https://github.com/andsantosx/anderson-k6-performance-testing/actions/workflows/node.js.yml)
 
-</br>
+## API escolhida para a prova
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ugioni_playwright-e2e&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ugioni_playwright-e2e)
+`GET https://quickpizza.grafana.com/api/names`
+
+API pública da [QuickPizza](https://quickpizza.grafana.com), aplicação de demonstração da Grafana para testes com k6. Retorna a lista de nomes de pizzas em JSON, com status 200.
 
 ## Getting Started
 
