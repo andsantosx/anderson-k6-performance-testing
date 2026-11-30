@@ -10,6 +10,12 @@
 
 API pública e gratuita da [JSONPlaceholder](https://jsonplaceholder.typicode.com), sem chave de acesso. Retorna uma lista de 100 posts em JSON, com status 200. O teste fica em `src/tests/Tests.spec.js`.
 
+## Critérios da prova
+
+- **Rampa com stages:** começa com 7 VUs, chega a no máximo 92 VUs e dura 3,5 minutos no total.
+- **Thresholds:** 90% das respostas abaixo de 6800 ms (`p(90)<6800`) e menos de 25% das requisições com erro (`rate<0.25`).
+- **Pipeline:** roda no GitHub Actions a cada push e pull request na `master`.
+
 ## Getting Started
 
 In order to execute this project you must follow the steps below:
