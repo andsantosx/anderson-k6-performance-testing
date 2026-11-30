@@ -1,7 +1,7 @@
 import { htmlReport } from 'https://raw.githubusercontent.com/benc-uk/k6-reporter/latest/dist/bundle.js';
 import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.1/index.js';
 import http from 'k6/http';
-import { check } from 'k6';
+import { check, sleep } from 'k6';
 import { Trend, Rate } from 'k6/metrics';
 
 export const getPostsDuration = new Trend('get_posts', true);
@@ -9,13 +9,17 @@ export const RateContentOK = new Rate('content_OK');
 
 export const options = {
   thresholds: {
-    http_req_failed: ['rate<0.30'],
-    get_posts: ['p(99)<500'],
+    http_req_duration: ['p(90)<6800'],
+    http_req_failed: ['rate<0.25'],
+    get_posts: ['p(90)<6800'],
     content_OK: ['rate>0.95']
   },
+  vus: 7,
   stages: [
-    { duration: '5s', target: 2 },
-    { duration: '5s', target: 6 }
+    { duration: '30s', target: 7 },
+    { duration: '1m', target: 46 },
+    { duration: '1m30s', target: 92 },
+    { duration: '30s', target: 92 }
   ]
 };
 
@@ -45,6 +49,14 @@ export default function () {
 
   check(res, {
     'GET Posts - Status 200': () => res.status === OK,
-    'GET Posts - Lista com 100 posts': () => res.json().length === 100
+    'GET Posts - Lista com 100 posts': () => {
+      try {
+        return res.json().length === 100;
+      } catch (e) {
+        return false;
+      }
+    }
   });
+
+  sleep(1);
 }
